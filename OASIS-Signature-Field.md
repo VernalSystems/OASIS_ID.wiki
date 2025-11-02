@@ -112,12 +112,43 @@ Example:
 certificate:oasis-chain-main-0029.2478-2759-9503-5712, oasis-chain-second-9371.2478-2759-9503-5712/3560-2716-8946-1736;
 ```
 
+8. Role : Optional info on the node's roles, double quote (`"`) enclosed string.
+
+9. Notes : Optional additional info, double quote enclosed string.
+
+10. Additional : In addition, more key value pairs can be added, which are not part of OASIS specification, as long as a custom parser exists that can handle these.
+
+### Recommendation:
+Enclose strings in double quotes.
 
 ***
 
 ## Security
 
-Supplying the 
+Supplying the public key is good, but without pinning the key with the node, there is always a risk of MITM attacks. An attacker can intercept the ID, replace the key and the signature using their own private and public key pair, and can generate a valid signature. 
+
+To avoid this, it is important to implement a distributed verification system.
+
+* Bootstrap: During deployment, several nodes would be deployed as trusted resolvers. This does not remove the risk of MITM attacks, but significantly increases the difficulty, as the attacker will need to control the majority of resolvers in the network.
+
+* Registration: During registration, every new node will share their public key to all the resolvers.
+
+### Recommendation: 
+
+  - Use an out-of-band key sharing, e.g. a QR code to be processed by the resolvers captured via proximity, using QR scanners.
+  - In fact, instead of sharing the public key itself, share a fingerprint of the key
+  - Consider inserting keys in an append only blockchain, verified and mirrored by all the resolvers.
+
+* Validation: 
+  + Extract the public key of the ID, and generate a fingerprint
+  + Ask all the resolvers for the (fingerprint of the) public key associated with the name. 
+  + If `m` out of n` resolvers agree, then the name could correspond to a valid OASIS ID. 
+  + Compare your generated fingerprint, and reported fingerprint (or the public key with the reported public key)
+  + On agreement, verify signature and certificate
+
+### Recommendation:
+
+Consider ephimeral key exchange, nonce challenge, and other additional security measures.
 
 ***
 
@@ -137,17 +168,27 @@ Supplying the
 
 ***
 
-## Example Names
+## Hierarchical Trust and Validation
 
-Example | Possible Interpretation
--- | --
-forest-bright-owl-4421 | Environmental sensor unit
-engine-cold-sparrow-9812 | UAV with engine monitoring
-cloud-clear-lotus-0217 | Virtual node in cloud network
-river-fast-lantern-8080 | Field gateway device
-station-quiet-lion-7005 | Base station or controller
+Because OASIS is self-contained, trust does not rely on a central registry.
+Validation occurs through peer-recognized issuers or parent network authorities—defined through the resolver relationships (~{…}) and network graph.
+
+Thus, an entity can be independently verified if:
+
+* Its signature is cryptographically valid.
+
+* Its issuer exists within a reachable or trusted resolver path.
+
+* Optional certificate references can be retrieved or validated by peers.
 
 ***
+
+## Design Principles
+
+* Self-verifiable: No need for external PKI infrastructure.
+* Compact and serializable: Easily stored, transmitted, or embedded in metadata headers.
+* Layered extensibility: Supports addition of more attributes (e.g., policy, scope, role).
+* Human-parsable: Developers can inspect or audit entries directly without specialized tooling.
 
 ## Notes
 
