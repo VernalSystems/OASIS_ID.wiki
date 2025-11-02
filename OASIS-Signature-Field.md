@@ -152,22 +152,6 @@ Consider ephimeral key exchange, nonce challenge, and other additional security 
 
 ***
 
-## Design Principles
-
-* Human Legibility: Names can be spoken, remembered, and transcribed without error-prone symbols or case sensitivity.
-
-* Machine Parsability: The fixed grammar allows simple tokenization and pattern recognition for sorting, indexing, and mapping operations.
-
-* Deterministic Generation: Implementations may use pseudo-random generation, hash-based derivation, or semantic assignment while retaining the same grammar.
-
-* Transformation Unnecessary: Names may be stored, indexed, or queried directly without transformation.
-
-### Recommendation:
-
-* Semantic Density: The noun–adjective–noun sequence encodes a minimal narrative about the entity (e.g., “harbor-silent-hawk” intuitively suggests an aerial or marine system).
-
-***
-
 ## Hierarchical Trust and Validation
 
 Because OASIS is self-contained, trust does not rely on a central registry.
