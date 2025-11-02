@@ -10,7 +10,7 @@ While the OASIS name itself (e.g., harbor-silent-hawk-2735) provides a unique an
 
 A full example might look like:
 
-`
+```
 harbor-silent-hawk-2735 
 # [
       signature: 0xa3f9...; 
@@ -24,7 +24,7 @@ harbor-silent-hawk-2735
       notes: "Calibration verified"
   ]
 
-`
+```
 
 ### Recommendation:
 
