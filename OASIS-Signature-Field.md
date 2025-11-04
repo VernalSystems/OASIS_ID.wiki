@@ -178,4 +178,6 @@ Thus, an entity can be independently verified if:
 
 ## Notes
 
+The signature block is optional. It can either be fully avoided, or left an empty `[]`.
+It is also possible to omit any of the 10 items in the current version of OASIS ID. If a parser fails due to errors in omitting items in this block, the entire ID is currently considered invalid.
 [Work in progress]
