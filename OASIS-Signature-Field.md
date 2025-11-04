@@ -142,7 +142,7 @@ To avoid this, it is important to implement a distributed verification system.
 * Validation: 
   + Extract the public key of the ID, and generate a fingerprint
   + Ask all the resolvers for the (fingerprint of the) public key associated with the name. 
-  + If `m` out of n` resolvers agree, then the name could correspond to a valid OASIS ID. 
+  + If `m` out of `n` resolvers agree, then the name could correspond to a valid OASIS ID. 
   + Compare your generated fingerprint, and reported fingerprint (or the public key with the reported public key)
   + On agreement, verify signature and certificate
 
