@@ -66,11 +66,11 @@ notes:Unit verified; calibration within ±0.2%
 
 ### Notes:
 
-    + No whitespace significance; normalize whitespace before signing.
-    + Keys lower-cased, sorted lexicographically except signature.
-    + Separator can be | or ; but must be fixed in the canonical form.
-    + Encoding: UTF-8.
-    + Optional prefix like OASISv1: to version the canonicalization scheme.
+> + No whitespace significance; normalize whitespace before signing.
+> + Keys lower-cased, sorted lexicographically except signature.
+> + Separator is ; in the canonical form.
+> + Encoding: UTF-8.
+> + Optional prefix like OASISv1: to version the canonicalization scheme.
 
 Then compute the hash of that canonical string, e.g. SHA-256.
 
@@ -103,14 +103,16 @@ This is given in the form:
 The `.` will be discussed later, as well as the format of the end point.
 The issuing authority itself is specified via its OASIS ID. 
 
-### Note:
-Multiple certificates can be specified, separated by a comma `,`.
+### Notes:
+> + Multiple certificates can be specified, separated by a comma `,`, enclosed by balanced `{}`.
+> + Not having a balanced or fully enclosed list of certificate is an error.
 
 Example:
 
 ```
-certificate:oasis-chain-main-0029.2478-2759-9503-5712, oasis-chain-second-9371.2478-2759-9503-5712/3560-2716-8946-1736;
+certificate: {oasis-chain-main-0029.2478-2759-9503-5712, oasis-chain-second-9371.2478-2759-9503-5712/3560-2716-8946-1736};
 ```
+The dot (`.`) and slash (`/`) will be discussed in inbox and path chapters.
 
 8. Role : Optional info on the node's roles, double quote (`"`) enclosed string.
 
