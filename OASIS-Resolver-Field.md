@@ -75,14 +75,15 @@ The resolver list may contain one or multiple entries, balancing fault tolerance
 Protocols may define additional behavior for prioritization, load balancing, or caching, or transparency.
 
 
-## **5. Security Considerations**
+## **5. Security Recommendations**
 
-* Trust in Resolvers: Must be verified to avoid spoofing or MITM attacks.
+* Trust in Resolvers: Should be verified to avoid spoofing or MITM attacks.
 
 * Tamper Resistance: Messages forwarded through resolvers should maintain integrity (signatures, hashes).
 
 * Bootstrap & Discovery: Trusted resolvers should be pre-shared, verified out-of-band, or registered on distributed ledgers.
 
+In general, the details are left on the protocol implemented on top of OASIS.
 
 ## **6. Protocol Implementation Notes**
 
