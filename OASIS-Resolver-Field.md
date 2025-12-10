@@ -99,7 +99,7 @@ In general, the details are left on the protocol implemented on top of OASIS.
 
     + Last mile on the road - whether the resolver itself is the last node before the destination or not
 
-* Security measures (mutual authentication, ephemeral keys, encryption)
+    + Security measures (mutual authentication, ephemeral keys, encryption)
 
 
 ## **6. Design Principles**
