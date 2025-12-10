@@ -1,5 +1,5 @@
 ## OASIS Resolver Field
-The Resolver Block in an OASIS identity (~{ … }) represents known destinations in the network capable of locating, verifying, or forwarding messages to a given OASIS ID. While the OASIS name encodes identity, routing logic, and trust information, resolvers provide the practical mechanism for discovery, routing, and accessibility.
+The Resolver Block in an OASIS identity (`~ [ … ]`) represents known destinations in the network capable of locating, verifying, or forwarding messages to a given OASIS ID. While the OASIS name encodes identity, routing logic, and trust information, resolvers provide the practical mechanism for discovery, routing, and accessibility.
 
 A full example might look like:
 
@@ -45,7 +45,7 @@ Resolvers in OASIS are conceptualized as “known destinations” in the network
 
 #### **4. Resolve Nodes in the Routing Context**
 
-* Resolvers must be able to resolve every node referenced in the routing context (`%{…}`).
+* Resolvers must be able to resolve every node referenced in the routing context (`%[…]`).
 
 * This ensures that, even if the sender is unaware of intermediate nodes in a hierarchy or graph, messages can traverse the network correctly.
 
@@ -60,9 +60,9 @@ Resolvers in OASIS are conceptualized as “known destinations” in the network
 
 * `[ … ]` – Encloses the set of resolvers (must be balanced). It can include sub-blocks, which need to be balanced themselves. The `[]` pair designates that this is an object, and may have additional sub-objects inside.
 
-* `+` – Fallback order: the system tries resolver1; if unavailable, it falls back to next resolver, or the resolver sub-block. In this example, it is `{ resolver2 , resolver3 }`.
+* `+` – Fallback order: the system tries resolver1; if unavailable, it falls back to next resolver, or the resolver sub-block. In this example, it is `[ resolver2 , resolver3 ]`.
 
-* `,` – Parallel attempts: multiple resolvers can be contacted simultaneously.
+* `,` – Parallel attempts: multiple resolvers can be contacted simultaneously. In this example, resolver2 and resolver3 would be contacted simultaneously.
 
 * Identifiers – Each resolver is itself a valid OASIS ID.
 
@@ -93,7 +93,7 @@ In general, the details are left on the protocol implemented on top of OASIS.
 
     + Resolver caching
 
-    + Interaction with routing context (`%{…}`)
+    + Interaction with routing context (`%[…]`)
 
     + Retry, timeout, and load balancing
 
