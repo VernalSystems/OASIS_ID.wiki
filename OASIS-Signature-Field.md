@@ -68,7 +68,7 @@ notes:Unit verified; calibration within ±0.2%
 
 > + No whitespace significance; normalize whitespace before signing.
 > + Keys lower-cased, sorted lexicographically except signature.
-> + Separator is ; in the canonical form.
+> + Separator is newline in the canonical form.
 > + Encoding: UTF-8.
 > + Optional prefix like OASISv1: to version the canonicalization scheme.
 
