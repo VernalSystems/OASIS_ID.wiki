@@ -92,7 +92,7 @@ Protocols may define additional behavior for prioritization, load balancing, or 
 
     + Resolver caching
 
-    + Interaction with routing context (%{…})
+    + Interaction with routing context (`%{…}`)
 
     + Retry, timeout, and load balancing
 
