@@ -15,12 +15,15 @@ Resolvers in OASIS are conceptualized as “known destinations” in the network
 
 #### **1. Verify a Node’s Legitimacy**
    
-   By being a known destination, resolvers allow external senders to confirm that a queried entity exists and is authorized to participate in the network. This ensures trust without requiring direct contact with the target node.
+* By being a known destination, resolvers allow external senders to confirm that a queried entity exists and is authorized to participate in the network. 
+
+* This ensures trust without requiring direct contact with the target node.
 
 #### **2. Serve as a Routing Mechanism to a Node**
 
-   Resolvers map an OASIS ID to the node’s physical addressing mechanism, enabling senders to reach the target.
-   Physical addressing can include:
+* Resolvers map an OASIS ID to the node’s physical addressing mechanism, enabling senders to reach the target.
+
+* Physical addressing can include:
 
       a. IP endpoints
       
@@ -28,17 +31,25 @@ Resolvers in OASIS are conceptualized as “known destinations” in the network
 
       c. Any future non-IP based mechanism
 
-   In essence, the node communicates:
+* In essence, the node communicates:
 
       > “Sender, if you don’t know how to reach me directly, this resolver knows exactly how to locate me.”
 
 #### **3. Serve as a Representative Gateway / Intermediary**
 
-If the node is not directly reachable, resolvers can forward messages or requests on its behalf.
+* If the node is not directly reachable, resolvers can forward messages or requests on its behalf.
 
-This forms a shallow hierarchical layer, where the resolver receives queries and internally routes them to the target node.
+* This forms a shallow hierarchical layer, where the resolver receives queries and internally routes them to the target node.
 
-This functionality allows partial decentralization while maintaining global accessibility.
+* This functionality allows partial decentralization while maintaining global accessibility.
+
+#### **4. Resolve Nodes in the Routing Context**
+
+* Resolvers must be able to resolve every node referenced in the routing context (`%{…}`).
+
+* This ensures that, even if the sender is unaware of intermediate nodes in a hierarchy or graph, messages can traverse the network correctly.
+
+* It extends the resolver’s role from simply reaching the target node to supporting full route discovery as needed by protocols built on OASIS.
 
 
 ## Syntax
@@ -62,5 +73,44 @@ Resolvers are optional but recommended in most real-world deployments.
 The resolver list may contain one or multiple entries, balancing fault tolerance, latency, and accessibility.
 
 Protocols may define additional behavior for prioritization, load balancing, or caching, or transparency.
+
+
+## **5. Security Considerations**
+
+* Trust in Resolvers: Must be verified to avoid spoofing or MITM attacks.
+
+* Tamper Resistance: Messages forwarded through resolvers should maintain integrity (signatures, hashes).
+
+* Bootstrap & Discovery: Trusted resolvers should be pre-shared, verified out-of-band, or registered on distributed ledgers.
+
+
+## **6. Protocol Implementation Notes**
+
+* OASIS does not mandate forwarding behavior, routing policies, or trust verification—these are defined by the protocol layer.
+
+* Protocols may specify:
+
+    + Resolver caching
+
+    + Interaction with routing context (%{…})
+
+    + Retry, timeout, and load balancing
+
+    + Last mile on the road - whether the resolver itself is the last node before the destination or not
+
+* Security measures (mutual authentication, ephemeral keys, encryption)
+
+
+## **6. Design Principles**
+
+* **Known Destination Concept:** Resolvers are points the network knows how to reach.
+
+* **Optional but Practical:** Recommended for real-world deployments.
+
+* **Fault-Tolerant & Redundant:** Multiple resolvers ensure availability.
+
+* **Forwarding Capable:** Can act as shallow hierarchies or gateways.
+
+* **Protocol-Neutral:** OASIS defines structure, not resolver behavior.
 
 [Work in progress]
