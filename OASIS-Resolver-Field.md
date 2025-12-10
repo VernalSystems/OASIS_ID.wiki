@@ -5,7 +5,7 @@ A full example might look like:
 
 ```
 business-hub-central-9999
-~ { dusk-signal-node-3452 + { river-cusp-link-8419, some-other-blahblah-2938 } }
+~ [ dusk-signal-node-3452 + [ river-cusp-link-8419, some-other-blahblah-2938 ] ]
 
 ```
 
@@ -54,11 +54,11 @@ Resolvers in OASIS are conceptualized as “known destinations” in the network
 
 ## Syntax
 
-`~ { resolver1 + { resolver2 , resolver3 } }`
+`~ [ resolver1 + [ resolver2 , resolver3 ] ]`
 
 * `~` – Denotes the start of the resolver block.
 
-* `{ … }` – Encloses the set of resolvers (must be balanced). It can include sub-blocks, which need to be balanced themselves.
+* `[ … ]` – Encloses the set of resolvers (must be balanced). It can include sub-blocks, which need to be balanced themselves. The `[]` pair designates that this is an object, and may have additional sub-objects inside.
 
 * `+` – Fallback order: the system tries resolver1; if unavailable, it falls back to next resolver, or the resolver sub-block. In this example, it is `{ resolver2 , resolver3 }`.
 
