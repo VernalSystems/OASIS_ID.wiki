@@ -79,9 +79,9 @@ Protocols may define additional behavior for prioritization, load balancing, or 
 
 * Trust in Resolvers: Should be verified to avoid spoofing or MITM attacks.
 
-* Tamper Resistance: Messages forwarded through resolvers should maintain integrity (signatures, hashes).
+* Tamper Resistance: Messages forwarded through resolvers should maintain integrity, e.g. the Signature block.
 
-* Bootstrap & Discovery: Trusted resolvers should be pre-shared, verified out-of-band, or registered on distributed ledgers.
+* Bootstrap & Discovery: Trusted resolvers should be pre-shared, verified out-of-band, or registered on distributed ledgers created during bootstrap phase of the network.
 
 In general, the details are left on the protocol implemented on top of OASIS.
 
