@@ -87,19 +87,19 @@ Depending on the protocol defined on top of OASIS, it might be necessary to call
 
 * `[ R1 , [ R2 + R3 ] ]`
 
-Two threads can run in parallel in client side. 
+  Two threads can run in parallel in client side. 
 
-    + Thread 1 in client will attempt to communicate with `R1`; and in parallel,
-    + Thread 2 will run a sequential attempt - first to `R2`, and in case of a failure, move on to `R3`
+   + Thread 1 in client will attempt to communicate with `R1`; and in parallel,
+   + Thread 2 will run a sequential attempt - first to `R2`, and in case of a failure, move on to `R3`
 
-### Note: 
-Termination of one thread does not affect the other. Even if connection to R1 fails, or Threat 1 terminates before the connection to R3 is concluded, Thread 2 shall continue until its own termination.
+  ### Note: 
+  Termination of one thread does not affect the other. Even if connection to R1 fails, or Threat 1 terminates before the connection to R3 is concluded, Thread 2 shall continue until its own termination.
 
 * `[ [ RA + [ RB , [ RC + [ RP , RQ , RR , [ RS + RT ] ] + RE ] ] ] , [ R2 + R3 ] ]`
 
-Once again, two threads will be initialized: 
+  Once again, two threads will be initialized: 
 
-* Thread 1: Starts with : `[ RA + [ RB , [ RC + [ RP , RQ , RR , [ RS + RT ] ] + RE ] ] ]`
+  * Thread 1: Starts with : `[ RA + [ RB , [ RC + [ RP , RQ , RR , [ RS + RT ] ] + RE ] ] ]`
     + Initially, we attempt to work with `RA`. If we fail, then we move on to Sub-block `[ RB , [ RC + [ RP , RQ , RR , [ RS + RT ] ] + RE ] ]`
     + Once in Sub-block `[ RB , [ RC + [ RP , RQ , RR , [ RS + RT ] ] + RE ] ]`, we launch twomore threads in parallel:
         - The first one handles `RB`
@@ -110,7 +110,7 @@ Once again, two threads will be initialized:
             4. This one will start with `RS` - and on failure, move on to `RT`. 
           
           In case, all off these 4 threads fail - controls returns to `T_spec`, which then moves on to `RE`.
-* Thread 2: Starts with `[ R2 + R3 ]`. Communication starts with `R2`, and in case of a failure the threads move on to `R3`.
+  * Thread 2: Starts with `[ R2 + R3 ]`. Communication starts with `R2`, and in case of a failure the threads move on to `R3`.
 
 
 
@@ -124,7 +124,7 @@ Once again, two threads will be initialized:
 
 In general, the details are left on the protocol implemented on top of OASIS.
 
-## **6. Protocol Implementation Notes**
+## **Protocol Implementation Notes**
 
 * OASIS does not mandate forwarding behavior, routing policies, or trust verification—these are defined by the protocol layer.
 
@@ -141,7 +141,7 @@ In general, the details are left on the protocol implemented on top of OASIS.
     + Security measures (mutual authentication, ephemeral keys, encryption)
 
 
-## **6. Design Principles**
+## **Design Principles**
 
 * **Known Destination Concept:** Resolvers are points the network knows how to reach.
 
