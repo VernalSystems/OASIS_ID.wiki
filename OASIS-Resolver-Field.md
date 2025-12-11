@@ -35,15 +35,7 @@ Resolvers in OASIS are conceptualized as “known destinations” in the network
 
       > “Sender, if you don’t know how to reach me directly, this resolver knows exactly how to locate me.”
 
-#### **3. Serve as a Representative Gateway / Intermediary**
-
-* If the node is not directly reachable, resolvers can forward messages or requests on its behalf.
-
-* This forms a shallow hierarchical layer, where the resolver receives queries and internally routes them to the target node.
-
-* This functionality allows partial decentralization while maintaining global accessibility.
-
-#### **4. Resolve Nodes in the Routing Context**
+#### **3. Resolve Nodes in the Routing Context**
 
 * Resolvers must be able to resolve every node referenced in the routing context (`%[…]`).
 
