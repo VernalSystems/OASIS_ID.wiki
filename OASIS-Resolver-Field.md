@@ -108,6 +108,7 @@ Once again, two threads will be initialized:
             2. `RQ`
             3. `RR`
             4. This one will start with `RS` - and on failure, move on to `RT`. 
+          
           In case, all off these 4 threads fail - controls returns to `T_spec`, which then moves on to `RE`.
 * Thread 2: Starts with `[ R2 + R3 ]`. Communication starts with `R2`, and in case of a failure the threads move on to `R3`.
 
