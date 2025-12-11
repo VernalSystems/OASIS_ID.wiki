@@ -46,21 +46,31 @@ Resolvers in OASIS are conceptualized as “known destinations” in the network
 
 ## Syntax
 
-`~ [ resolver1 + [ resolver2 , resolver3 ] ]`
+`~ [ resolver1 + resolver2 ]`
 
 or
 
-`~ [ resolver1 , [ resolver2 + resolver3 ] ]`
+`~ [ resolver3 , resolver4 ]`
+
+or
+
+`~ [ resolver1 + [ other resolvers ] ]`
+
+or
+
+`~ [ resolver1 , [ other resolvers ] ]`
 
 * `~` – Denotes the start of the resolver block.
 
 * `[ … ]` – Encloses the set of resolvers (must be balanced). It can include sub-blocks, which need to be balanced themselves. The `[]` pair designates that this is an object, and may have additional sub-objects inside.
 
-* `+` – Fallback order: the system tries resolver1; if unavailable, it falls back to next resolver, or the resolver sub-block. In this example, it is `[ resolver2 , resolver3 ]`.
+* `+` – Fallback order: the system tries resolver1; if unavailable, it falls back to next resolver, such as resolver2.
 
-* `,` – Parallel attempts: multiple resolvers can be contacted simultaneously. In this example, resolver2 and resolver3 would be contacted simultaneously.
+* `,` – Parallel attempts: multiple resolvers can be contacted simultaneously. In this example, resolver3 and resolver4 would be contacted simultaneously.
 
 * Identifiers – Each resolver is itself a valid OASIS ID.
+
+* Resolver Sub-block – Inside the resolver block, a sub-block may be provided - which could be treated as a single unit.
 
 ### Notes:
 
@@ -68,10 +78,28 @@ Resolvers are optional but recommended in most real-world deployments.
 
 The resolver list may contain one or multiple entries, balancing fault tolerance, latency, and accessibility.
 
-Protocols may define additional behavior for prioritization, load balancing, or caching, or transparency.
+Protocols may define additional behavior for prioritization, load balancing, caching, or transparency.
 
 
-## **5. Security Recommendations**
+## **Resolution Operational Sequence**
+
+Depending on the protocol defined on top of OASIS, it might be necessary to call some resolvers in parallel, and others in sequence. OASIS provides mechanisms for both.
+
+* `[ R1 , [ R2 + R3 ] ]`
+
+Two threads can run in parallel in client side. 
+
+    + Thread 1 in client will attempt to communicate with R1; and in parallel,
+    + Thread 2 will run a sequential attempt - first to R2, and in case of a failure, move on to R3
+
+### Note: Termination of one thread does not affect the other. Even if connection to R1 fails, or Threat 1 terminates before the connection to R3 is concluded, Thread 2 shall continue until its own termination.
+
+* `[ [ RA + [ RB , [ RC + [ RP , RQ , RR , [ RS + RT ] ] + RE ] ] ] , [ R2 + R3 ] ]`
+
+Once again, 
+
+
+## **Security Recommendations**
 
 * Trust in Resolvers: Should be verified to avoid spoofing or MITM attacks.
 
