@@ -48,6 +48,10 @@ Resolvers in OASIS are conceptualized as “known destinations” in the network
 
 `~ [ resolver1 + [ resolver2 , resolver3 ] ]`
 
+or
+
+`~ [ resolver1 , [ resolver2 + resolver3 ] ]`
+
 * `~` – Denotes the start of the resolver block.
 
 * `[ … ]` – Encloses the set of resolvers (must be balanced). It can include sub-blocks, which need to be balanced themselves. The `[]` pair designates that this is an object, and may have additional sub-objects inside.
